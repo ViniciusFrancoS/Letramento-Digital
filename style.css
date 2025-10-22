@@ -1,0 +1,342 @@
+/* --- GERAL E VARIÁVEIS --- */
+:root {
+    --cor-primaria: #4a90e2; /* Azul profissional */
+    --cor-secundaria: #50e3c2; /* Verde-água para destaques */
+    --cor-fundo: #161d25; /* Fundo escuro profundo */
+    --cor-fundo-card: #1f2a36; /* Tom mais claro para cards */
+    --cor-borda: #3a4c60;
+    --cor-texto: #e1e9f1; /* Texto claro */
+    --cor-texto-suave: #a4b2c1; /* Texto para descrições */
+    --cor-sucesso: #2ecc71;
+    --cor-erro: #e74c3c;
+    --sombra: 0 8px 25px rgba(0, 0, 0, 0.3);
+    --borda-radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.7;
+}
+
+#root { width: 100%; overflow-x: hidden; animation: fadeInApp 0.5s ease-in-out; }
+
+/* --- COMPONENTES GLOBAIS --- */
+.container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+.btn {
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex; /* Alterado para alinhar ícones */
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Espaço entre texto e ícone */
+}
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-cta {
+    background-color: var(--cor-primaria);
+    color: white;
+    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.2);
+}
+.btn-cta:hover:not(:disabled) { 
+    transform: translateY(-3px); 
+    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.3); 
+}
+
+/* NOVO ESTILO PARA BOTÃO "VOLTAR" */
+.btn-secondary {
+    background-color: var(--cor-fundo-card);
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-suave);
+}
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--cor-borda);
+    color: var(--cor-texto);
+}
+
+
+/* --- TELA INICIAL (HomePage) --- */
+.homepage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+.homepage h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+.homepage h1 span { color: var(--cor-primaria); }
+.homepage p {
+    font-size: 1.1rem;
+    max-width: 650px;
+    color: var(--cor-texto-suave);
+    margin-bottom: 40px;
+}
+
+/* --- TELA DE SELEÇÃO DE MÓDULOS --- */
+.module-selection-page h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.module-grid {
+    display: flex; 
+    justify-content: center; 
+    padding-top: 20px; 
+}
+
+.module-card {
+    background: var(--cor-fundo-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--borda-radius);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    width: 100%; 
+    max-width: 450px; 
+}
+.module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.module-card h3 { font-size: 1.5rem; color: var(--cor-secundaria); margin-bottom: 15px; }
+.module-card p { color: var(--cor-texto-suave); flex-grow: 1; margin-bottom: 25px; }
+
+/* --- LAYOUT DO CURSO --- */
+.course-header {
+    background: var(--cor-fundo-card);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--cor-borda);
+}
+.btn-back {
+    background: none;
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-suave);
+    margin-right: 20px;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.btn-back:hover { background-color: var(--cor-borda); color: var(--cor-texto); }
+.course-header h2 { font-size: 1.4rem; font-weight: 600; }
+
+.course-layout { display: flex; }
+.sidebar-nav {
+    width: 340px;
+    background-color: var(--cor-fundo);
+    padding: 20px;
+    border-right: 1px solid var(--cor-borda);
+    height: calc(100vh - 74px);
+    overflow-y: auto;
+    position: sticky;
+    top: 74px;
+}
+.content-area { flex: 1; padding: 40px; }
+.lesson-view, .quiz-view {
+    background: var(--cor-fundo-card);
+    padding: 40px;
+    border-radius: var(--borda-radius);
+    border: 1px solid var(--cor-borda);
+}
+
+.nav-list { list-style: none; padding: 0; }
+.nav-item {
+    display: flex; align-items: center; padding: 12px 15px; border-radius: 8px;
+    cursor: pointer; transition: background-color 0.2s ease; margin-bottom: 5px;
+    color: var(--cor-texto-suave); border-left: 3px solid transparent;
+}
+.nav-item.completed { color: #6a829c; text-decoration: line-through; }
+.nav-item:hover { background-color: var(--cor-fundo-card); color: var(--cor-texto); }
+.nav-item.active {
+    background-color: rgba(74, 144, 226, 0.1); color: var(--cor-primaria); font-weight: 600;
+    border-left: 3px solid var(--cor-primaria);
+}
+.nav-item .nav-icon { width: 30px; text-align: center; margin-right: 15px; font-size: 1.1rem; }
+
+/* ... (Estilos de LessonView omitidos pois não é usado) ... */
+
+/* --- ESTILOS DOS MINI JOGOS E QUIZ --- */
+.game-question {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+.game-options {
+    display: grid;
+    gap: 10px;
+}
+.game-options .btn {
+    width: 100%;
+    background-color: var(--cor-fundo-card);
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-suave);
+    text-align: center;
+    padding: 15px;
+    border-radius: 8px;
+    justify-content: center;
+}
+.game-options .btn:hover:not(:disabled) {
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
+.game-options .btn.correct {
+    background-color: var(--cor-sucesso);
+    border-color: var(--cor-sucesso);
+    color: white;
+}
+.game-options .btn.incorrect {
+    /* Este estilo não é mais usado na tela de quiz, mas é usado na REVISÃO FINAL */
+    background-color: var(--cor-erro);
+    border-color: var(--cor-erro);
+    color: white;
+}
+/* Estilo para seleção que não seja a correta */
+.game-options .btn.selected {
+    background-color: var(--cor-fundo-card);
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
+
+.game-feedback {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+.feedback-correct {
+    background-color: rgba(46, 204, 113, 0.1);
+    border: 1px solid var(--cor-sucesso);
+    color: var(--cor-sucesso);
+}
+.feedback-incorrect {
+    background-color: rgba(231, 76, 60, 0.1);
+    border: 1px solid var(--cor-erro);
+    color: var(--cor-erro);
+}
+
+.quiz-view .game-options .btn { text-align: center; }
+
+.quiz-navigation { 
+    margin-top: 30px; 
+    padding-top: 20px;
+    border-top: 1px solid var(--cor-borda);
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+}
+
+.quiz-results { 
+    text-align: left; 
+}
+.quiz-results h2, .quiz-results h3 {
+    text-align: center; 
+}
+.quiz-results > p {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--cor-texto-suave);
+    margin-bottom: 30px;
+}
+.quiz-results .btn-cta { 
+    display: block;
+    width: fit-content;
+    margin: 40px auto 0 auto;
+}
+
+
+/* NOVO: Estilos da tela de REVISÃO */
+.quiz-review { 
+    margin-top: 30px; 
+    margin-bottom: 30px; 
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.review-item {
+    background: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--borda-radius);
+    padding: 20px;
+    margin-bottom: 15px;
+}
+.review-item h4 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--cor-texto);
+    line-height: 1.5;
+}
+.review-item p {
+    text-align: left;
+    margin-bottom: 8px;
+    color: var(--cor-texto-suave);
+    font-size: 0.95rem;
+}
+.review-item .review-feedback {
+    margin-top: 10px;
+    font-style: italic;
+    font-size: 0.9rem;
+    border-top: 1px dashed var(--cor-borda);
+    padding-top: 10px;
+}
+.review-item .user-answer, .review-item .correct-answer {
+    font-weight: 600;
+}
+
+.review-correct { 
+    border-left: 5px solid var(--cor-sucesso);
+}
+.review-correct .user-answer { 
+    color: var(--cor-sucesso);
+}
+
+.review-incorrect { 
+    border-left: 5px solid var(--cor-erro);
+}
+.review-incorrect .user-answer { 
+    color: var(--cor-erro);
+    text-decoration: line-through;
+}
+.review-incorrect .correct-answer { 
+    color: var(--cor-sucesso);
+}
+/* FIM DOS ESTILOS DE REVISÃO */
+
+
+@keyframes fadeInApp { from { opacity: 0; } to { opacity: 1; } }
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 900px) {
+    .course-layout { flex-direction: column; }
+    .sidebar-nav { width: 100%; position: static; height: auto; border-right: none; }
+    .content-area { padding: 20px; }
+    .lesson-view, .quiz-view { padding: 25px; }
+}
+
+@media (max-width: 480px) {
+    .btn { padding: 12px 20px; font-size: 0.9rem; }
+    .quiz-navigation { flex-direction: column-reverse; gap: 15px; }
+    .quiz-navigation .btn { width: 100%; }
+}
